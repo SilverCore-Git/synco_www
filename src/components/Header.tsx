@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { CONTACT_ENABLED, links, mainNav } from '../data/site';
+import { CONTACT_ENABLED, mainNav } from '../data/site';
+import AuthLink from './AuthLink';
 import ContactLink from './ContactLink';
 
 const navText = 'font-display text-xl font-medium';
@@ -79,15 +80,15 @@ export default function Header() {
 
         <div className="flex items-stretch">
           {/* Sous 1024 px, « Inscription » et « Se connecter » passent dans le menu déroulant. */}
-          <a href={links.signup} className={`hidden items-center px-5 lg:flex xl:px-7 ${navText}`}>
+          <AuthLink action="register" className={`hidden items-center px-5 lg:flex xl:px-7 ${navText}`}>
             Inscription
-          </a>
-          <a
-            href={links.login}
+          </AuthLink>
+          <AuthLink
+            action="login"
             className="hidden items-center bg-accent px-5 font-display xl:px-6 text-xl font-semibold text-ink hover:text-ink hover:brightness-110 lg:flex"
           >
             Se connecter
-          </a>
+          </AuthLink>
           <button
             type="button"
             aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
@@ -115,20 +116,20 @@ export default function Header() {
               <NavItem key={item.to} to={item.to} label={item.label} onClick={close} block />
             ))}
             <div className="mt-5 grid grid-cols-2 gap-3">
-              <a
-                href={links.signup}
+              <AuthLink
+                action="register"
                 onClick={close}
                 className="flex min-h-12 items-center justify-center border border-line-strong font-display text-lg font-medium"
               >
                 Inscription
-              </a>
-              <a
-                href={links.login}
+              </AuthLink>
+              <AuthLink
+                action="login"
                 onClick={close}
                 className="flex min-h-12 items-center justify-center bg-accent font-display text-lg font-semibold text-ink hover:text-ink hover:brightness-110"
               >
                 Se connecter
-              </a>
+              </AuthLink>
             </div>
           </div>
         </>

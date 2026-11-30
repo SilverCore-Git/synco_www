@@ -1,11 +1,9 @@
 // Liens et informations globales du site.
 // Les valeurs entre crochets sont des emplacements à compléter (repris tels quels du design).
 
+// « Se connecter » / « Inscription » / « Créer mon organisation » passent par Keycloak :
+// voir src/lib/auth.ts et components/AuthLink.
 export const links = {
-  /** Bouton « Se connecter » de la nav. */
-  login: 'https://umami.silvercore.fr/q/loginsynco',
-  /** Inscription : bouton « Inscription » de la nav et boutons « Créer mon organisation ». */
-  signup: 'https://umami.silvercore.fr/q/registresynco',
   instagram: '#instagram',
   discord: '#discord',
   github: '#github',
