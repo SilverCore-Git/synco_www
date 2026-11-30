@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { BoltIcon, CalendarIcon } from '../../components/icons';
 import ContactLink from '../../components/ContactLink';
-import { links } from '../../data/site';
+import AuthLink from '../../components/AuthLink';
 import { BILLING, PRICE_PER_USER, PRICING_ENABLED, eur } from '../../lib/pricing';
 
 export default function Pricing() {
@@ -39,7 +39,7 @@ export default function Pricing() {
             name="Projetez-vous"
             price="0 €"
             description="Pour explorer l’application avant de la déployer."
-            cta={<CtaLink href={links.signup}>Créer mon organisation</CtaLink>}
+            cta={<CtaLink>Créer mon organisation</CtaLink>}
           >
             <ul className="m-0 flex list-none flex-col gap-3.5 border-t border-line-strong p-0 pt-5 text-[13px] text-white">
               <li>— 1 utilisateur</li>
@@ -77,9 +77,8 @@ export default function Pricing() {
             name="Dédié"
             price="Sur devis"
             description="Pour du sur-mesure et un accompagnement."
-            cta={
-              PRICING_ENABLED ? <ContactLink className={ctaClass}>Nous contacter</ContactLink> : <UnavailableCta />
-            }
+            // Toujours actif, même quand PRICING_ENABLED est à false (seul CONTACT_ENABLED le désactive).
+            cta={<ContactLink className={ctaClass}>Nous contacter</ContactLink>}
           />
         </div>
       </div>
@@ -102,11 +101,11 @@ function UnavailableCta() {
   );
 }
 
-function CtaLink({ href, children }: { href: string; children: ReactNode }) {
+function CtaLink({ children }: { children: ReactNode }) {
   return (
-    <a href={href} className={ctaClass}>
+    <AuthLink action="register" className={ctaClass}>
       {children}
-    </a>
+    </AuthLink>
   );
 }
 

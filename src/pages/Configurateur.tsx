@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type Dispatch, type ReactNode, type SetSta
 import Header from '../components/Header';
 import ContactLink from '../components/ContactLink';
 import { ChevronDownIcon, MinusIcon, PathIcon, PlusIcon } from '../components/icons';
-import { links } from '../data/site';
+import AuthLink from '../components/AuthLink';
 import {
   BILLING,
   FREE_MODULE_USERS,
@@ -554,12 +554,12 @@ function Summary({ users, billing, e, tier, totalNote, showBilling }: Config & {
         <span className="text-[13px] text-muted">{totalNote}</span>
       </div>
 
-      <a
-        href={links.signup}
+      <AuthLink
+        action="register"
         className="mt-2 flex min-h-[52px] items-center justify-center bg-accent font-display text-lg font-semibold text-ink hover:text-ink hover:brightness-110"
       >
         Créer mon organisation
-      </a>
+      </AuthLink>
       <ContactLink className="flex min-h-12 items-center justify-center border border-line-strong text-sm font-medium">
         Nous contacter
       </ContactLink>
