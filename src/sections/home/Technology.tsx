@@ -57,7 +57,7 @@ export default function Technology() {
             <br />
             quelle <span className="text-accent">magie</span> ?
             <br />
-            Un chiffrement <span className="text-accent">E2EE</span>
+            Un chiffrement <span className="text-accent">E2EE</span>&nbsp;!
           </h2>
         </div>
         <div className={`${contentCol} grid grid-cols-1 gap-4 sm:grid-cols-2`}>
