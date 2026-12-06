@@ -22,7 +22,8 @@ const row = 'flex flex-wrap items-center gap-x-[clamp(48px,6vw,96px)] gap-y-10 s
 const titleCol = 'min-w-0 flex-[1_1_360px]';
 const contentCol = 'min-w-0 max-w-[640px] flex-[1_1_480px]';
 const heading =
-  'm-0 font-display text-[clamp(40px,5vw,72px)] leading-[1.02] font-bold tracking-[-0.035em] text-balance';
+  // Un cran sous le titre du hero (h1, 36 → 72 px) et au-dessus des h2 Tarif / Questions (48 px).
+  'm-0 font-display text-[clamp(2rem,3vw+1rem,3.5rem)] leading-[1.05] font-bold tracking-[-0.03em] text-balance';
 const card = 'box-border flex flex-col justify-between border border-line-strong p-4 sm:p-[clamp(16px,2vw,24px)]';
 const cardTitle = 'm-0 font-display text-[clamp(17px,1.6vw,21px)] leading-[1.2] font-semibold tracking-[-0.01em]';
 
@@ -38,7 +39,7 @@ export default function Technology() {
           {encrypted.map(({ label, Icon }) => (
             <div key={label} className={`${card} aspect-[5/4]`}>
               <Icon className="h-7 w-7 sm:h-9 sm:w-9" />
-              <p className="m-0 font-display text-[clamp(17px,2vw,26px)] font-semibold tracking-[-0.01em]">{label}</p>
+              <p className="m-0 font-display text-[clamp(17px,1.6vw,22px)] font-semibold tracking-[-0.01em]">{label}</p>
             </div>
           ))}
         </div>
@@ -94,7 +95,7 @@ export default function Technology() {
           </h2>
         </div>
         <div className={contentCol}>
-          <p className="m-0 text-[clamp(18px,1.6vw,22px)] leading-[1.6] text-fg-soft">
+          <p className="m-0 text-[clamp(17px,1.4vw,20px)] leading-[1.6] text-fg-soft">
             Vos conversations, vos fichiers, votre planning et vos tâches sont{' '}
             <span className="text-accent">illisibles par nos serveurs</span>. Ils ne sont déchiffrables que par vous et
             les personnes de votre salon ou de votre workspace, qui ont accès aux clés nécessaires.
