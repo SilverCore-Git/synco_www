@@ -29,7 +29,7 @@ export default function BackToTop() {
       aria-label="Retour en haut de page"
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
-      className={`fixed right-5 bottom-5 z-40 flex size-11 items-center justify-center border border-line-strong bg-bg text-fg-soft transition-[opacity,translate,color,border-color] duration-200 hover:border-accent hover:text-accent motion-reduce:transition-none lg:right-8 lg:bottom-8 ${
+      className={`fixed right-5 bottom-5 z-40 flex size-11 items-center justify-center border border-line-strong bg-bg text-fg-soft transition-[opacity,translate,color,border-color] duration-200 hover:text-accent motion-reduce:transition-none lg:right-8 lg:bottom-8 ${
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'
       }`}
     >
