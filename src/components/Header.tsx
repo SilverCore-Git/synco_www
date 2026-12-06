@@ -10,35 +10,6 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const { pathname, hash } = useLocation();
-  const [pastHero, setPastHero] = useState(false);
-  const [scrollingUp, setScrollingUp] = useState(false);
-  const mini = pastHero && scrollingUp;
-
-  // Nav compacte (ordinateur, accueil seulement) : une fois l'hero (#accueil) passé, elle descend
-  // quand on remonte et se cache quand on redescend. Désactivée sur les autres pages.
-  useEffect(() => {
-    setPastHero(false);
-    setScrollingUp(false);
-    const hero = pathname === '/' ? document.getElementById('accueil') : null;
-    if (!hero) return;
-    const io = new IntersectionObserver(([entry]) =>
-      setPastHero(!entry.isIntersecting && entry.boundingClientRect.top < 0),
-    );
-    io.observe(hero);
-    // Sens du défilement, avec un seuil pour ignorer les petits à-coups (trackpad, inertie).
-    let last = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      if (Math.abs(y - last) < 8) return;
-      setScrollingUp(y < last);
-      last = y;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      io.disconnect();
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, [pathname]);
 
   // Le menu se ferme à chaque navigation (lien, bouton retour du navigateur…).
   useEffect(() => setOpen(false), [pathname, hash]);
@@ -59,8 +30,7 @@ export default function Header() {
   }, [open]);
 
   return (
-    <>
-    {/* Sur mobile, la nav reste fixée en haut ; sur ordinateur, elle défile et la nav compacte prend le relais. */}
+    // Sur mobile, la nav reste fixée en haut ; sur ordinateur, elle défile avec la page.
     <header className="sticky top-0 z-50 shrink-0 border-b border-line bg-bg lg:relative">
       <nav
         aria-label="Navigation principale"
@@ -135,66 +105,7 @@ export default function Header() {
         </>
       )}
     </header>
-    <MiniNav visible={mini} />
-    </>
   );
-}
-
-/**
- * Nav compacte, sur ordinateur et sur l'accueil seulement : languette centrée, fixée en haut,
- * avec les seuls liens. Après l'hero, elle descend quand on remonte la page.
- * Sa hauteur est --nav-offset (index.css), dont les ancres et les éléments sticky se décalent.
- */
-function MiniNav({ visible }: { visible: boolean }) {
-  const active = useActiveSection(visible);
-
-  return (
-    <nav
-      aria-label="Navigation compacte"
-      inert={!visible}
-      className={`fixed top-0 left-1/2 z-40 hidden max-w-[calc(100vw-32px)] -translate-x-1/2 border border-t-0 border-line-strong bg-bg shadow-[0_18px_40px_-16px_rgba(0,0,0,0.7)] transition-transform duration-300 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none lg:block ${
-        visible ? 'translate-y-0' : '-translate-y-[calc(100%+12px)]'
-      }`}
-    >
-      <div className="flex h-(--nav-offset) items-center gap-4 px-5">
-        {mainNav.map((item) => (
-          <NavItem key={item.to} to={item.to} label={item.label} compact active={item.to === `/#${active}`} />
-        ))}
-      </div>
-    </nav>
-  );
-}
-
-/** Section de l'accueil en cours de lecture : la dernière dont le haut a passé le tiers de l'écran. */
-function useActiveSection(enabled: boolean) {
-  const [active, setActive] = useState('');
-  useEffect(() => {
-    if (!enabled) return;
-    const ids = mainNav.filter((i) => i.to.startsWith('/#')).map((i) => i.to.slice(2));
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const line = window.innerHeight / 3;
-      let current = '';
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= line) current = id;
-      }
-      setActive(current);
-    };
-    const schedule = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    return () => {
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, [enabled]);
-  return enabled ? active : '';
 }
 
 function NavItem({
@@ -202,22 +113,14 @@ function NavItem({
   label,
   onClick,
   block,
-  compact,
-  active,
 }: {
   to: string;
   label: string;
   onClick?: () => void;
   block?: boolean;
-  /** Nav compacte : texte plus petit, sur une ligne. */
-  compact?: boolean;
-  /** Section en cours de lecture (lien d'ancre de la nav compacte). */
-  active?: boolean;
 }) {
   const isPage = !to.includes('#');
-  const cls = compact
-    ? 'font-display text-lg font-medium whitespace-nowrap py-1.5'
-    : `${navText} py-3 ${block ? 'border-b border-line' : ''}`;
+  const cls = `${navText} py-3 ${block ? 'border-b border-line' : ''}`;
   // Contact désactivé : lien grisé non cliquable. Activé, c'est une page comme les autres.
   if (to === '/contact' && !CONTACT_ENABLED) {
     return <ContactLink className={cls}>{label}</ContactLink>;
@@ -230,7 +133,7 @@ function NavItem({
     );
   }
   return (
-    <Link to={to} onClick={onClick} className={`${cls} ${active ? 'text-accent' : ''}`}>
+    <Link to={to} onClick={onClick} className={cls}>
       {label}
     </Link>
   );

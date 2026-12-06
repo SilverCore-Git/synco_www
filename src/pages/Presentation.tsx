@@ -80,7 +80,7 @@ export default function Presentation() {
       // de l'écran (téléphone à l'horizontale), sinon le texte qui défile dessous n'est jamais visible.
       const oneColumn = !window.matchMedia(DESKTOP_QUERY).matches;
       // Sur mobile, la nav fixe occupe le haut de l'écran : tout se cale dans la hauteur restante,
-      // sous elle. Sur ordinateur, la nav défile et la nav compacte n'est pas affichée sur cette page.
+      // sous elle. Sur ordinateur, la nav défile avec la page.
       const nav = oneColumn
         ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-offset')) || 0
         : 0;

@@ -29,7 +29,7 @@
 }
 
 /* Hauteur de la barre fixée en haut de l'écran pendant le défilement : la nav principale sur mobile
-   (sticky, 74 px + 1 px de bordure), la nav compacte sur ordinateur (Header.tsx).
+   (sticky, 74 px + 1 px de bordure). Sur ordinateur, la nav défile avec la page : rien n'est fixé.
    Les ancres (scroll-mt) et les éléments sticky s'en décalent pour ne pas passer dessous. */
 :root {
   --nav-offset: 75px;
@@ -37,7 +37,7 @@
 
 @media (min-width: 1024px) {
   :root {
-    --nav-offset: 52px;
+    --nav-offset: 0px;
   }
 }
 
