@@ -29,6 +29,12 @@ export const ArrowRightIcon = (p: P) => (
   </svg>
 );
 
+export const ArrowUpIcon = (p: P) => (
+  <svg {...stroke(18)} {...p}>
+    <path d="M12 19V5M5 12l7-7 7 7" />
+  </svg>
+);
+
 export const CalendarIcon = (p: P) => (
   <svg {...stroke(16)} {...p}>
     <rect x="3" y="4" width="18" height="18" rx="2" />
