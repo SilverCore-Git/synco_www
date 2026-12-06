@@ -106,6 +106,39 @@ export const CheckIcon = (p: P) => (
   </svg>
 );
 
+// Section Technologie (design « Synco — Section Technologie », V7).
+export const ChatIcon = (p: P) => (
+  <svg {...stroke(36)} strokeWidth={1.4} {...p}>
+    <path d="M4 5h16v11H9l-5 4z" />
+    <path d="M8 9h8M8 12h5" />
+  </svg>
+);
+
+export const FileIcon = (p: P) => (
+  <svg {...stroke(36)} strokeWidth={1.4} {...p}>
+    <path d="M6 3h8l4 4v14H6z" />
+    <path d="M14 3v4h4" />
+    <path d="M9 13h6M9 16h4" />
+  </svg>
+);
+
+export const PlanningIcon = (p: P) => (
+  <svg {...stroke(36)} strokeWidth={1.4} {...p}>
+    <rect x="3" y="5" width="18" height="16" />
+    <path d="M3 10h18M8 3v4M16 3v4" />
+    <path d="M7 14h3M7 17h3M13 14h4" />
+  </svg>
+);
+
+export const TasksIcon = (p: P) => (
+  <svg {...stroke(36)} strokeWidth={1.4} {...p}>
+    <rect x="3" y="4" width="6" height="6" />
+    <path d="M4.5 7l1.2 1.2L8 5.5" />
+    <rect x="3" y="14" width="6" height="6" />
+    <path d="M12 7h9M12 17h9" />
+  </svg>
+);
+
 export const ArrowUpRightIcon = (p: P) => (
   <svg {...stroke(16)} strokeWidth={1.6} {...p}>
     <path d="M7 17 17 7M8 7h9v9" />
