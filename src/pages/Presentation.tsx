@@ -58,6 +58,17 @@ const MOCKUP_LAG = 0.2;
 const mockupP = (p: number) => p - MOCKUP_LAG * Math.max(0, Math.min(1, (p - 0.5) / 0.4));
 
 /**
+ * Progression minimale du mock-up une fois la page mesurée : fin de l'étape 01 (son dernier élément
+ * finit à 0,513). L'étape 01 s'arrête en haut de la page, où p ne vaut que 0,02 (tablette) à 0,4
+ * (écran 1080 px), et il est même négatif sous lg (le texte commence sous la scène : −0,15 sur
+ * tablette, −0,3 sur téléphone) : sans ce plancher, elle restait figée à moitié construite, voire
+ * vide. Le plancher ne s'applique qu'une fois la page mesurée : au premier rendu p = −1, donc
+ * l'étape 01 se construit quand même à l'arrivée, avec son étalement.
+ */
+const STEP1_BUILT = 0.52;
+const stageP = (p: number, measured: boolean) => (measured ? Math.max(STEP1_BUILT, mockupP(p)) : mockupP(p));
+
+/**
  * Défilement magnétique : la page s'aimante sur chaque étape (scroll-snap obligatoire sur <html>,
  * actif seulement sur cette page). Point d'arrêt de l'étape i (i ≥ 1) : p = i + SNAP_AT, moment
  * où son mock-up a fini de se construire (étape du mock-up ≈ i + 0,5 une fois le retard déduit)
@@ -76,7 +87,7 @@ export default function Presentation() {
   // Textes des étapes 01 à 05 (sticky en haut du mock-up).
   const headTextRefs = useRef<(HTMLDivElement | null)[]>([]);
   const lastTextRef = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState({ p: -1, scale: 0.62, top: 24, lead: 0, headTop: 0, tailTop: 0, tailPad: 0 });
+  const [view, setView] = useState({ measured: false, p: -1, scale: 0.62, top: 24, lead: 0, headTop: 0, tailTop: 0, tailPad: 0 });
   // Positions des points d'aimantation, relatives au haut de la colonne de texte (px).
   const [snaps, setSnaps] = useState<number[]>([]);
 
@@ -146,6 +157,7 @@ export default function Presentation() {
       let p = (vh * 0.55 - refTop) / Math.max(1, bh);
       p = Math.max(-1, Math.min(7, Math.round(p * 200) / 200));
       setView((s) =>
+        !s.measured ||
         p !== s.p ||
         Math.abs(scale - s.scale) > 0.001 ||
         top !== s.top ||
@@ -153,7 +165,7 @@ export default function Presentation() {
         headTop !== s.headTop ||
         tailTop !== s.tailTop ||
         tailPad !== s.tailPad
-          ? { p, scale, top, lead, headTop, tailTop, tailPad }
+          ? { measured: true, p, scale, top, lead, headTop, tailTop, tailPad }
           : s,
       );
     };
@@ -183,7 +195,7 @@ export default function Presentation() {
       <div
         ref={stageRef}
         className="stage sticky z-[2] flex w-full min-w-0 flex-col gap-3.5 bg-bg py-3 lg:w-auto lg:flex-[999_1_600px]"
-        style={{ top: view.top, '--p': mockupP(view.p) } as Vars}
+        style={{ top: view.top, '--p': stageP(view.p, view.measured) } as Vars}
         aria-hidden="true"
       >
         {/* Largeur = celle de l'application réduite : centrée quand la hauteur limite l'échelle. */}
@@ -214,7 +226,9 @@ export default function Presentation() {
         {steps.map((s, i) => {
           const first = i === 0;
           const last = i === steps.length - 1;
-          const vars: Vars = { '--s': i - 0.3, '--d': 0.25 };
+          // Début à i − 0,25 : le texte suivant part à i + 0,75, juste après l'arrêt (i + SNAP_AT). Le
+          // premier part à −1 : sous lg, p vaut jusqu'à −0,3 en haut de page, il doit déjà être affiché.
+          const vars: Vars = { '--s': first ? -1 : i - 0.25, '--d': 0.25 };
           if (!last) vars['--e'] = i + 0.82;
           // Blocs 01 à 05 : texte en haut du bloc, aligné sur le haut du mock-up. En deux colonnes, le
           // retrait du premier = décalage du sticky (view.lead) + py-3 de la scène.
