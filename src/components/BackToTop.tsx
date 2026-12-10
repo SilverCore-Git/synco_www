@@ -17,9 +17,36 @@ export default function BackToTop() {
     };
   }, []);
 
+  /** Remontée animée à la main (requestAnimationFrame) plutôt que `behavior: 'smooth'`,
+   *  que le navigateur ignore quand les animations système sont désactivées. */
   const toTop = () => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    const start = window.scrollY;
+    if (start <= 0) return;
+    // Durée proportionnelle à la distance, bornée entre 450 et 900 ms.
+    const duration = Math.min(900, Math.max(450, start * 0.25));
+    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+    const t0 = performance.now();
+    let frame = 0;
+
+    // L'utilisateur reprend la main (molette, tactile, clavier) : on arrête l'animation.
+    const cancel = () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('wheel', cancel);
+      window.removeEventListener('touchstart', cancel);
+      window.removeEventListener('keydown', cancel);
+    };
+    window.addEventListener('wheel', cancel, { passive: true });
+    window.addEventListener('touchstart', cancel, { passive: true });
+    window.addEventListener('keydown', cancel);
+
+    const step = (now: number) => {
+      const t = Math.min(1, (now - t0) / duration);
+      // 'instant' : sinon le `scroll-behavior: smooth` du CSS relancerait un défilement à chaque image.
+      window.scrollTo({ top: start * (1 - ease(t)), behavior: 'instant' });
+      if (t < 1) frame = requestAnimationFrame(step);
+      else cancel();
+    };
+    frame = requestAnimationFrame(step);
   };
 
   return (
