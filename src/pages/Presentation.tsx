@@ -57,6 +57,26 @@ const DESKTOP_QUERY = '(min-width: 1024px)';
 const MOCKUP_LAG = 0.2;
 const mockupP = (p: number) => p - MOCKUP_LAG * Math.max(0, Math.min(1, (p - 0.5) / 0.4));
 
+/**
+ * Progression minimale du mock-up une fois la page mesurée : fin de l'étape 01 (son dernier élément
+ * finit à 0,513). L'étape 01 s'arrête en haut de la page, où p ne vaut que 0,02 (tablette) à 0,4
+ * (écran 1080 px), et il est même négatif sous lg (le texte commence sous la scène : −0,15 sur
+ * tablette, −0,3 sur téléphone) : sans ce plancher, elle restait figée à moitié construite, voire
+ * vide. Le plancher ne s'applique qu'une fois la page mesurée : au premier rendu p = −1, donc
+ * l'étape 01 se construit quand même à l'arrivée, avec son étalement.
+ */
+const STEP1_BUILT = 0.52;
+const stageP = (p: number, measured: boolean) => (measured ? Math.max(STEP1_BUILT, mockupP(p)) : mockupP(p));
+
+/**
+ * Défilement magnétique : la page s'aimante sur chaque étape (scroll-snap obligatoire sur <html>,
+ * actif seulement sur cette page). Point d'arrêt de l'étape i (i ≥ 1) : p = i + SNAP_AT, moment
+ * où son mock-up a fini de se construire (étape du mock-up ≈ i + 0,5 une fois le retard déduit)
+ * et où son texte est encore affiché (il s'efface à partir de i + 0,82). L'étape 01 s'arrête en
+ * haut de la page, et un dernier point en bas de la section libère l'accès au pied de page.
+ */
+const SNAP_AT = 0.7;
+
 type Vars = CSSProperties & Record<`--${string}`, string | number>;
 
 export default function Presentation() {
@@ -64,9 +84,25 @@ export default function Presentation() {
   const stageRef = useRef<HTMLDivElement>(null);
   const textColRef = useRef<HTMLDivElement>(null);
   const firstBlockRef = useRef<HTMLDivElement>(null);
-  const firstTextRef = useRef<HTMLDivElement>(null);
+  // Textes des étapes 01 à 05 (sticky en haut du mock-up).
+  const headTextRefs = useRef<(HTMLDivElement | null)[]>([]);
   const lastTextRef = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState({ p: -1, scale: 0.62, top: 24, lead: 0, headTop: 0, tailTop: 0, tailPad: 0 });
+  const [view, setView] = useState({ measured: false, p: -1, scale: 0.62, top: 24, lead: 0, headTop: 0, tailTop: 0, tailPad: 0 });
+  // Positions des points d'aimantation, relatives au haut de la colonne de texte (px).
+  const [snaps, setSnaps] = useState<number[]>([]);
+
+  // Aimantation activée seulement une fois les points des étapes en place : activée avant, le seul
+  // point présent (bas de section) attirait la page tout en bas dès l'arrivée, et le navigateur y
+  // restait accroché quand les autres points apparaissaient.
+  const snapReady = snaps.length > 0;
+  useEffect(() => {
+    if (!snapReady) return;
+    const root = document.documentElement;
+    root.style.scrollSnapType = 'y mandatory';
+    return () => {
+      root.style.scrollSnapType = '';
+    };
+  }, [snapReady]);
 
   useEffect(() => {
     let raf = 0;
@@ -93,11 +129,10 @@ export default function Presentation() {
       // le premier texte reçoit ce même retrait pour démarrer au niveau du haut du mock-up.
       const secTop = sec.getBoundingClientRect().top + window.scrollY;
       const lead = oneColumn ? 0 : Math.max(0, Math.round(top - secTop));
-      // Premier bloc : son texte reste sticky (haut du mock-up en deux colonnes, juste sous la scène
-      // en une colonne) jusqu'à son fondu de sortie. En haut d'un bloc de 150vh, il défilait hors de
-      // l'écran à mi-étape et laissait la colonne vide jusqu'au texte 02. Pas de sticky si le texte
-      // ne tient pas sous la scène (téléphone à l'horizontale).
-      const headH = firstTextRef.current?.offsetHeight ?? 0;
+      // Blocs 01 à 05 : leur texte, en haut du bloc, reste sticky (aligné sur le haut du mock-up en
+      // deux colonnes, juste sous la scène en une colonne) jusqu'à ce que la fin du bloc le pousse.
+      // Pas de sticky si un texte ne tient pas sous la scène (téléphone à l'horizontale).
+      const headH = Math.max(0, ...headTextRefs.current.map((el) => el?.offsetHeight ?? 0));
       const pin = oneColumn ? nav + stage.offsetHeight + 24 : top + 12;
       const headTop = pin + headH <= vh - 16 ? pin : 0;
       // Dernier bloc : son texte devient sticky, aligné sur le haut du mock-up (même règle que le
@@ -113,9 +148,16 @@ export default function Presentation() {
       // Référence = haut de la colonne de texte. En deux colonnes c'est le haut de la section ; en une
       // colonne, le texte commence sous la scène, et mesurer depuis la section décalait tout de ~0,27.
       const ref = textColRef.current ?? sec;
-      let p = (vh * 0.55 - ref.getBoundingClientRect().top) / Math.max(1, bh);
+      const refTop = ref.getBoundingClientRect().top;
+      // p = i + SNAP_AT quand le haut de la colonne est à 0,55·vh − (i + SNAP_AT)·bh dans l'écran.
+      const next = steps.map((_, i) =>
+        Math.round(i === 0 ? -(refTop + window.scrollY) : (i + SNAP_AT) * bh - vh * 0.55),
+      );
+      setSnaps((s) => (s.length === next.length && s.every((v, k) => v === next[k]) ? s : next));
+      let p = (vh * 0.55 - refTop) / Math.max(1, bh);
       p = Math.max(-1, Math.min(7, Math.round(p * 200) / 200));
       setView((s) =>
+        !s.measured ||
         p !== s.p ||
         Math.abs(scale - s.scale) > 0.001 ||
         top !== s.top ||
@@ -123,7 +165,7 @@ export default function Presentation() {
         headTop !== s.headTop ||
         tailTop !== s.tailTop ||
         tailPad !== s.tailPad
-          ? { p, scale, top, lead, headTop, tailTop, tailPad }
+          ? { measured: true, p, scale, top, lead, headTop, tailTop, tailPad }
           : s,
       );
     };
@@ -153,7 +195,7 @@ export default function Presentation() {
       <div
         ref={stageRef}
         className="stage sticky z-[2] flex w-full min-w-0 flex-col gap-3.5 bg-bg py-3 lg:w-auto lg:flex-[999_1_600px]"
-        style={{ top: view.top, '--p': mockupP(view.p) } as Vars}
+        style={{ top: view.top, '--p': stageP(view.p, view.measured) } as Vars}
         aria-hidden="true"
       >
         {/* Largeur = celle de l'application réduite : centrée quand la hauteur limite l'échelle. */}
@@ -171,18 +213,28 @@ export default function Presentation() {
 
       {/* Titres qui défilent */}
       {/* Sous lg (1024 px) : une seule colonne, le texte défile sous la scène. */}
-      <div ref={textColRef} className="w-full min-w-0 max-w-[440px] lg:w-auto lg:flex-[1_1_300px]">
+      <div ref={textColRef} className="relative w-full min-w-0 max-w-[440px] lg:w-auto lg:flex-[1_1_300px]">
+        {/* Points d'aimantation du défilement (un par étape) */}
+        {snaps.map((top, i) => (
+          <span
+            key={i}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 h-px w-px"
+            style={{ top, scrollSnapAlign: 'start', scrollSnapStop: 'always' }}
+          />
+        ))}
         {steps.map((s, i) => {
           const first = i === 0;
           const last = i === steps.length - 1;
-          const vars: Vars = { '--s': i - 0.3, '--d': 0.25 };
+          // Début à i − 0,25 : le texte suivant part à i + 0,75, juste après l'arrêt (i + SNAP_AT). Le
+          // premier part à −1 : sous lg, p vaut jusqu'à −0,3 en haut de page, il doit déjà être affiché.
+          const vars: Vars = { '--s': first ? -1 : i - 0.25, '--d': 0.25 };
           if (!last) vars['--e'] = i + 0.82;
-          // Premier bloc : texte en haut, au niveau du haut du mock-up, pour être lu dès l'arrivée
-          // (centré dans un bloc de 150vh, il tombait en bas de l'écran). En deux colonnes, son
-          // retrait = décalage du sticky (view.lead) + py-3 de la scène.
-          const align = first ? 'justify-start pt-6 pb-10 lg:pt-3' : 'justify-center py-10';
+          // Blocs 01 à 05 : texte en haut du bloc, aligné sur le haut du mock-up. En deux colonnes, le
+          // retrait du premier = décalage du sticky (view.lead) + py-3 de la scène.
+          const align = last ? 'justify-center py-10' : 'justify-start pt-6 pb-10 lg:pt-3';
           if (first && view.lead > 0) vars.paddingTop = view.lead + 12;
-          const head = first && view.headTop > 0;
+          const head = !last && view.headTop > 0;
           const tail = last && view.tailPad > 0;
           // Même retrait en haut qu'en bas : le texte reste centré comme ceux des étapes 02 à 05, donc
           // il arrive au même moment de son étape (le seul padding du bas le faisait remonter).
@@ -200,7 +252,13 @@ export default function Presentation() {
               style={vars}
             >
               <div
-                ref={first ? firstTextRef : last ? lastTextRef : undefined}
+                ref={
+                  last
+                    ? lastTextRef
+                    : (el) => {
+                        headTextRefs.current[i] = el;
+                      }
+                }
                 className={`flex flex-col gap-3.5 sm:gap-[18px] ${sticky ? 'sticky' : ''}`}
                 style={sticky ? { top: stickyTop } : undefined}
               >
@@ -222,6 +280,9 @@ export default function Presentation() {
           );
         })}
       </div>
+
+      {/* Dernier point : bas de la section, pour atteindre le pied de page malgré l'aimantation. */}
+      {snapReady && <span aria-hidden="true" className="h-px w-full" style={{ scrollSnapAlign: 'start' }} />}
     </section>
   );
 }
