@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { footer, links } from '../data/site';
+import { PRICING_ENABLED } from '../lib/pricing';
 import { DiscordIcon, GithubIcon, InstagramIcon } from './icons';
 
 const socials = [
@@ -35,7 +36,17 @@ export default function Footer() {
               <div key={col.title} className="flex flex-col gap-3.5 text-[13px]">
                 <h4 className="mb-1.5 text-accent font-display text-base font-bold">{col.title}</h4>
                 {col.items.map((item) =>
-                  item.href?.startsWith('/') ? (
+                  item.href === '/configurateur' && !PRICING_ENABLED ? (
+                    // Configurateur désactivé : lien visible mais grisé et non cliquable.
+                    <span
+                      key={item.label}
+                      aria-disabled="true"
+                      title="Bientôt disponible"
+                      className="cursor-not-allowed opacity-40"
+                    >
+                      {item.label}
+                    </span>
+                  ) : item.href?.startsWith('/') ? (
                     <Link key={item.label} to={item.href}>
                       {item.label}
                     </Link>
