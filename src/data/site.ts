@@ -22,10 +22,10 @@ export const contact = {
   /** Adresse affichée sur la page Contact (lien mailto et bouton « Copier l'adresse »). */
   email: '[E-mail]',
   /**
-   * URL qui reçoit le formulaire (POST JSON : name, email, topic, message).
+   * URL KwesForms qui reçoit le formulaire (POST multipart : name, email, topic, message).
    * Vide : rien n'est envoyé, la page affiche seulement l'écran de confirmation (comme le design).
    */
-  formEndpoint: '',
+  formEndpoint: 'https://kwesforms.com/api/f/iXGgFueqg8Uw2GIdjdhj',
   topics: ['Demande de devis', 'Question sur Synco ou ses offres', 'Autre demande'],
   steps: [
     'Vous remplissez le formulaire',

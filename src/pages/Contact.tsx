@@ -21,14 +21,16 @@ export default function Contact() {
       setSent(true);
       return;
     }
-    const data = Object.fromEntries(new FormData(ev.currentTarget));
+    // KwesForms : envoi en multipart (pas de pré-requête CORS) ; `Accept: application/json`
+    // pour obtenir une réponse JSON au lieu d'une redirection vers leur page de remerciement.
+    const data = new FormData(ev.currentTarget);
     setSending(true);
     setError(false);
     try {
       const res = await fetch(contact.formEndpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        headers: { Accept: 'application/json' },
+        body: data,
       });
       if (!res.ok) throw new Error(String(res.status));
       setSent(true);
