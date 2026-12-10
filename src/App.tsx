@@ -1,4 +1,5 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { PRICING_ENABLED } from './lib/pricing';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Presentation from './pages/Presentation';
@@ -16,7 +17,8 @@ export default function App() {
         <Route path="*" element={<Home />} />
       </Route>
       {/* Le configurateur occupe tout l'écran : il a son propre en-tête, sans footer. */}
-      <Route path="configurateur" element={<Configurateur />} />
+      {/* Tant que PRICING_ENABLED est à false, l'URL renvoie vers l'accueil. */}
+      <Route path="configurateur" element={PRICING_ENABLED ? <Configurateur /> : <Navigate to="/" replace />} />
       {/* Retour de Keycloak après connexion / inscription, puis redirection vers l'app. */}
       <Route path="connexion" element={<Connexion />} />
     </Routes>
