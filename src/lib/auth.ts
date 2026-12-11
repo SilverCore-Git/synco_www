@@ -8,6 +8,12 @@
 // Côté Keycloak, le client doit autoriser, en « Valid redirect URIs », l'adresse
 // <origine du site>/connexion (prod et http://localhost:3000/connexion en dev)
 // et l'origine du site en « Web origins » (échange du code en CORS).
+//
+// Utilisateur déjà connecté : la nav affiche « Ouvrir Synco » au lieu des deux boutons.
+// keycloak-js ne peut pas le savoir de façon fiable (check-sso passe par une iframe sur
+// auth.silvercore.fr, un autre site : cookies tiers bloqués hors Chrome). L'app pose donc un
+// cookie indicatif `synco_session=1` sur `.synco.one` (non HttpOnly, sans donnée sensible)
+// et l'efface à la déconnexion. Voir docs/ouvrir-synco-app.md.
 
 import type Keycloak from 'keycloak-js';
 
@@ -39,6 +45,15 @@ export const APP_URL = 'https://app.synco.one/';
 
 /** Page du site où Keycloak renvoie après la connexion ou l'inscription. */
 export const AUTH_CALLBACK_PATH = '/connexion';
+
+/** Cookie posé par l'app sur `.synco.one` tant que l'utilisateur a une session. */
+export const SESSION_COOKIE = 'synco_session';
+
+/** Indice d'affichage seulement : s'il est périmé, l'app redemandera la connexion. */
+export function hasSession(): boolean {
+  if (typeof document === 'undefined') return false;
+  return new RegExp(`(?:^|;\\s*)${SESSION_COOKIE}=1(?:;|$)`).test(document.cookie);
+}
 
 let keycloak: Promise<Keycloak> | null = null;
 

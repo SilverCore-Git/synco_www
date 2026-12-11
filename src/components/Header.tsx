@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { CONTACT_ENABLED, mainNav } from '../data/site';
+import { APP_URL, hasSession } from '../lib/auth';
 import AuthLink from './AuthLink';
 import ContactLink from './ContactLink';
 
@@ -10,6 +11,19 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const { pathname, hash } = useLocation();
+  // Session ouverte dans l'app (cookie synco_session) : « Ouvrir Synco » remplace les deux boutons.
+  const [loggedIn, setLoggedIn] = useState(hasSession);
+
+  // Re-test au retour sur l'onglet ou depuis le cache (ex. après une déconnexion dans l'app).
+  useEffect(() => {
+    const refresh = () => setLoggedIn(hasSession());
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.removeEventListener('pageshow', refresh);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, []);
 
   // Le menu se ferme à chaque navigation (lien, bouton retour du navigateur…).
   useEffect(() => setOpen(false), [pathname, hash]);
@@ -49,16 +63,27 @@ export default function Header() {
         </div>
 
         <div className="flex items-stretch">
-          {/* Sous 1024 px, « Inscription » et « Se connecter » passent dans le menu déroulant. */}
-          <AuthLink action="register" className={`hidden items-center px-5 lg:flex xl:px-7 ${navText}`}>
-            Inscription
-          </AuthLink>
-          <AuthLink
-            action="login"
-            className="hidden items-center bg-accent px-5 font-display xl:px-6 text-xl font-semibold text-ink hover:text-ink hover:brightness-110 lg:flex"
-          >
-            Se connecter
-          </AuthLink>
+          {/* Sous 1024 px, ces boutons (« Inscription » / « Se connecter », ou « Ouvrir Synco ») passent dans le menu déroulant. */}
+          {loggedIn ? (
+            <a
+              href={APP_URL}
+              className="hidden items-center bg-accent px-5 font-display xl:px-6 text-xl font-semibold text-ink hover:text-ink hover:brightness-110 lg:flex"
+            >
+              Ouvrir Synco
+            </a>
+          ) : (
+            <>
+              <AuthLink action="register" className={`hidden items-center px-5 lg:flex xl:px-7 ${navText}`}>
+                Inscription
+              </AuthLink>
+              <AuthLink
+                action="login"
+                className="hidden items-center bg-accent px-5 font-display xl:px-6 text-xl font-semibold text-ink hover:text-ink hover:brightness-110 lg:flex"
+              >
+                Se connecter
+              </AuthLink>
+            </>
+          )}
           <button
             type="button"
             aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
@@ -85,22 +110,32 @@ export default function Header() {
             {mainNav.map((item) => (
               <NavItem key={item.to} to={item.to} label={item.label} onClick={close} block />
             ))}
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <AuthLink
-                action="register"
+            {loggedIn ? (
+              <a
+                href={APP_URL}
                 onClick={close}
-                className="flex min-h-12 items-center justify-center border border-line-strong font-display text-lg font-medium"
+                className="mt-5 flex min-h-12 items-center justify-center bg-accent font-display text-lg font-semibold text-ink hover:text-ink hover:brightness-110"
               >
-                Inscription
-              </AuthLink>
-              <AuthLink
-                action="login"
-                onClick={close}
-                className="flex min-h-12 items-center justify-center bg-accent font-display text-lg font-semibold text-ink hover:text-ink hover:brightness-110"
-              >
-                Se connecter
-              </AuthLink>
-            </div>
+                Ouvrir Synco
+              </a>
+            ) : (
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <AuthLink
+                  action="register"
+                  onClick={close}
+                  className="flex min-h-12 items-center justify-center border border-line-strong font-display text-lg font-medium"
+                >
+                  Inscription
+                </AuthLink>
+                <AuthLink
+                  action="login"
+                  onClick={close}
+                  className="flex min-h-12 items-center justify-center bg-accent font-display text-lg font-semibold text-ink hover:text-ink hover:brightness-110"
+                >
+                  Se connecter
+                </AuthLink>
+              </div>
+            )}
           </div>
         </>
       )}
