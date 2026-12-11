@@ -12,7 +12,7 @@ export const PRICING_ENABLED = true;
 export const PRICE_PER_USER = 4; // € HT / utilisateur / mois
 export const PRICE_PER_MODULE = 1.5; // € HT / module / utilisateur au-delà des 5 premiers
 export const FREE_MODULE_USERS = 5;
-export const MAX_USERS = 1000;
+export const MAX_USERS = 100; // au-delà : sur devis
 
 export const STORAGE_TIERS = [
   { label: 'Aucun', size: '0 Go', price: 0, fill: 0 },
@@ -35,7 +35,7 @@ export const MODULES = [
   },
   {
     name: 'Fichiers',
-    desc: 'Un explorateur complet, avec aperçu et éditeur intégrés. Chaque fichier est chiffré avant l’envoi.',
+    desc: 'Un explorateur complet, avec aperçu et éditeur intégrés.',
     icon: 'M1 3.5A1.5 1.5 0 0 1 2.5 2h2.764c.958 0 1.76.56 2.311 1.184C7.985 3.648 8.48 4 9 4h4.5A1.5 1.5 0 0 1 15 5.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5zM2.5 3a.5.5 0 0 0-.5.5V6h12v-.5a.5.5 0 0 0-.5-.5H9c-.964 0-1.71-.629-2.174-1.154C6.374 3.334 5.82 3 5.264 3zM14 7H2v5.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5z',
   },
   {
