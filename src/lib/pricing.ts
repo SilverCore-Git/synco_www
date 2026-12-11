@@ -7,7 +7,7 @@
  * le lien « Configurateur » du footer est grisé et non cliquable, et l'URL /configurateur
  * redirige vers l'accueil. Passer à `true` pour tout réactiver.
  */
-export const PRICING_ENABLED = false;
+export const PRICING_ENABLED = true;
 
 export const PRICE_PER_USER = 4; // € HT / utilisateur / mois
 export const PRICE_PER_MODULE = 1.5; // € HT / module / utilisateur au-delà des 5 premiers
