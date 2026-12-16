@@ -21,14 +21,16 @@ export default function Contact() {
       setSent(true);
       return;
     }
-    const data = Object.fromEntries(new FormData(ev.currentTarget));
+    // KwesForms : envoi en multipart (pas de pré-requête CORS) ; `Accept: application/json`
+    // pour obtenir une réponse JSON au lieu d'une redirection vers leur page de remerciement.
+    const data = new FormData(ev.currentTarget);
     setSending(true);
     setError(false);
     try {
       const res = await fetch(contact.formEndpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        headers: { Accept: 'application/json' },
+        body: data,
       });
       if (!res.ok) throw new Error(String(res.status));
       setSent(true);
@@ -176,13 +178,46 @@ export default function Contact() {
   );
 }
 
+/**
+ * Copie dans le presse-papiers. L'API Clipboard n'existe qu'en contexte sécurisé (HTTPS, localhost) :
+ * sinon, repli sur une zone de texte temporaire + execCommand('copy').
+ */
+async function copyText(text: string): Promise<boolean> {
+  if (window.isSecureContext && navigator.clipboard) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // on tente le repli ci-dessous
+    }
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '0';
+  ta.style.left = '0';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+  ta.remove();
+  return ok;
+}
+
 function EmailCard() {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  function copy() {
-    navigator.clipboard?.writeText(contact.email).catch(() => {});
+  async function copy() {
+    if (!(await copyText(contact.email))) return;
     setCopied(true);
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setCopied(false), 1800);
