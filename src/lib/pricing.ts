@@ -2,9 +2,10 @@
 
 /**
  * Offres payantes : pas encore disponibles dans l'application.
- * Tant que c'est à false, dans la section Tarif, « Faire une estimation » (Équipe) et
- * « Nous contacter » (Dédié) sont remplacés par un bouton « Non disponible » non cliquable.
- * Passer à `true` pour les réactiver.
+ * Tant que c'est à false, dans la section Tarif, « Faire une estimation » (Équipe) est
+ * remplacé par un bouton « Non disponible » non cliquable (« Nous contacter » n'en dépend pas),
+ * le lien « Configurateur » du footer est grisé et non cliquable, et l'URL /configurateur
+ * redirige vers l'accueil. Passer à `true` pour tout réactiver.
  */
 export const PRICING_ENABLED = false;
 
