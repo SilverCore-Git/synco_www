@@ -44,7 +44,7 @@ export const mainNav = [
 
 export const footer = {
   tagline:
-    'La collaboration d’équipe sans compromis sur la sécurité.',
+    'La collaboration d’équipe sans compromis\nsur la sécurité.',
   columns: [
     {
       title: 'Plan du site',

@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="mb-14 flex flex-wrap justify-between gap-12 sm:mb-24">
           <div className="flex max-w-[420px] flex-[1_1_320px] flex-col gap-3">
             <img src="/brand/logo.webp" alt="Synco" className="block h-10 w-auto self-start" />
-            <p className="mb-6 text-sm leading-relaxed">{footer.tagline}</p>
+            <p className="mb-6 text-sm leading-relaxed whitespace-pre-line">{footer.tagline}</p>
             <div className="flex gap-3">
               {socials.map(({ label, href, Icon }) => (
                 <a

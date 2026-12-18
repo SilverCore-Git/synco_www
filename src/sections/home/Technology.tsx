@@ -17,12 +17,12 @@ const e2ee = [
     text: 'Vos données sont chiffrées avec l’AES-256-GCM, l’algorithme de chiffrement des banques et des services secrets.',
   },
   {
-    title: 'Prêt pour l’ère quantique',
+    title: 'Post quantique',
     text: 'Grâce à l’AES-256-GCM, nos chiffrements sont prêts et résisteront aux ordinateurs quantiques.',
   },
   {
-    title: 'Vous seul avez la clé',
-    text: 'Seuls vous et vos invités pouvez lire vos données. Nos serveurs n’en voient qu’un charabia illisible.',
+    title: 'Principe de zero-knowledge',
+    text: 'Seuls l\'émétteur et le destinataire peuvent lire l\'information ',
   },
 ];
 
