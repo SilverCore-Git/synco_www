@@ -13,7 +13,7 @@ const encrypted: { label: string; Icon: ComponentType<SVGProps<SVGSVGElement>> }
 
 const e2ee = [
   {
-    title: 'Un cadenas réputé incassable',
+    title: 'Conçu pour les données sensibles',
     text: 'Vos données sont chiffrées avec l’AES-256-GCM, l’algorithme de chiffrement des banques et des services secrets.',
   },
   {
@@ -83,10 +83,7 @@ export default function Technology() {
           <div className={`${card} min-h-[180px] gap-3 sm:aspect-[5/4] sm:min-h-0`}>
             <span className="font-mono text-xs text-accent">04</span>
             <div>
-              <p className={`${cardTitle} mb-2`}>Envie de voir sous le capot ?</p>
-              <p className="m-0 mb-3 text-sm leading-[1.6] text-muted">
-                Tout le fonctionnement est expliqué, étape par étape.
-              </p>
+              <p className={`${cardTitle} mb-2`}>Pour plus de technique</p>
               <a
                 href={links.documentation}
                 className="box-border inline-flex min-h-11 items-center gap-2 border border-line-strong px-3.5 text-[13px] font-medium"
