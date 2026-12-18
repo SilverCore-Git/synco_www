@@ -44,7 +44,7 @@ export const mainNav = [
 
 export const footer = {
   tagline:
-    'Synco réunit la messagerie, les fichiers, l’agenda et les tâches de votre équipe dans une seule application, chiffrée de bout en bout et hébergée en France.',
+    'La collaboration d’équipe sans compromis sur la sécurité.',
   columns: [
     {
       title: 'Plan du site',
