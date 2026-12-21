@@ -13,12 +13,12 @@ const encrypted: { label: string; Icon: ComponentType<SVGProps<SVGSVGElement>> }
 
 const e2ee = [
   {
-    title: 'Conçu pour les données sensibles',
-    text: 'Vos données sont chiffrées avec l’AES-256-GCM, l’algorithme de chiffrement des banques et des services secrets.',
+    title: 'L’algorithme de chiffrement utilisé ?',
+    text: 'L\'AES-256-GCM, conçu pour les données sensibles permetant de pratiquer le principe du zero-knowledge',
   },
   {
     title: 'Post quantique',
-    text: 'Grâce à l’AES-256-GCM, nos chiffrements sont prêts et résisteront aux ordinateurs quantiques.',
+    text: 'L\'algorithme de chiffrement AES-256-GCM est reconnu post-quantique par la NSA, le NIST et l\'ANSSI',
   },
   {
     title: 'Principe de zero-knowledge',
