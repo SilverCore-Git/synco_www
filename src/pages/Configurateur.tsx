@@ -10,6 +10,7 @@ import {
   PRICE_PER_MODULE,
   PRICE_PER_USER,
   STORAGE_TIERS,
+  MAX_USERS,
   clampUsers,
   estimate,
   eur,
@@ -407,7 +408,7 @@ function TeamOptions({ users, setUsers }: Config) {
             type="number"
             inputMode="numeric"
             min={1}
-            max={1000}
+            max={MAX_USERS}
             value={users}
             onChange={(ev) => {
               const v = parseInt(ev.target.value, 10);
@@ -446,7 +447,8 @@ function TeamOptions({ users, setUsers }: Config) {
       </div>
       <Hint>
         {PRICE_PER_USER} € HT par utilisateur et par mois. Les modules sont offerts pour les{' '}
-        {FREE_MODULE_USERS} premiers utilisateurs, à vie.
+        {FREE_MODULE_USERS} premiers utilisateurs, à vie. Au-delà de {MAX_USERS} utilisateurs :{' '}
+        <ContactLink className="text-accent">sur devis</ContactLink>.
       </Hint>
     </>
   );

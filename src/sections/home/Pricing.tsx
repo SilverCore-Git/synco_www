@@ -44,7 +44,7 @@ export default function Pricing() {
             <ul className="m-0 flex list-none flex-col gap-3.5 border-t border-line-strong p-0 pt-5 text-[13px] text-white">
               <li>— 1 utilisateur</li>
               <li>— Accès à l’application</li>
-              <li>— 0 Go de stockage</li>
+              <li>— 1 Go de stockage</li>
             </ul>
           </PlanCard>
 

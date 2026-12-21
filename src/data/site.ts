@@ -43,7 +43,8 @@ export const mainNav = [
 ];
 
 export const footer = {
-  tagline: '[Phrase de présentation de Synco]',
+  tagline:
+    'La collaboration d’équipe sans compromis\nsur la sécurité.',
   columns: [
     {
       title: 'Plan du site',

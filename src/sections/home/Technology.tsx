@@ -12,9 +12,18 @@ const encrypted: { label: string; Icon: ComponentType<SVGProps<SVGSVGElement>> }
 ];
 
 const e2ee = [
-  { title: 'Conçu pour les données sensibles', text: 'Par exemple : [Exemples de données sensibles].' },
-  { title: 'Cryptographie asymétrique', text: 'Un système de clé publique et de clé privée.' },
-  { title: 'Principe de zero-knowledge', text: 'Seuls l’émetteur et le destinataire peuvent lire l’information.' },
+  {
+    title: 'L’algorithme de chiffrement utilisé ?',
+    text: 'L\'AES-256-GCM, conçu pour les données sensibles permetant de pratiquer le principe du zero-knowledge',
+  },
+  {
+    title: 'Post quantique',
+    text: 'L\'algorithme de chiffrement AES-256-GCM est reconnu post-quantique par la NSA, le NIST et l\'ANSSI',
+  },
+  {
+    title: 'Principe de zero-knowledge',
+    text: 'Seuls l\'émétteur et le destinataire peuvent lire l\'information ',
+  },
 ];
 
 // Les trois blocs alternent titre / contenu sur deux colonnes, qui passent l'une sous l'autre en dessous de ~900 px.
@@ -74,7 +83,7 @@ export default function Technology() {
           <div className={`${card} min-h-[180px] gap-3 sm:aspect-[5/4] sm:min-h-0`}>
             <span className="font-mono text-xs text-accent">04</span>
             <div>
-              <p className={`${cardTitle} mb-3`}>Pour plus de technique</p>
+              <p className={`${cardTitle} mb-2`}>Pour plus de technique</p>
               <a
                 href={links.documentation}
                 className="box-border inline-flex min-h-11 items-center gap-2 border border-line-strong px-3.5 text-[13px] font-medium"
