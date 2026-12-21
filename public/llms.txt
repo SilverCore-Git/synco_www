@@ -1,0 +1,25 @@
+# Synco
+
+> Synco est une application de collaboration d’équipe chiffrée de bout en bout (messagerie, fichiers, tâches, agenda et assistant Synco AI), hébergée en France par Silvercore. Le site est en français.
+
+Points clés :
+
+- Chiffrement de bout en bout avec AES-256-GCM, selon le principe du zero-knowledge : conversations, fichiers, planning et tâches sont illisibles par les serveurs de Synco. Seules les personnes du salon ou du workspace qui détiennent les clés peuvent les déchiffrer.
+- Hébergement au choix : sur votre propre serveur, ou sur l’infrastructure Silvercore, en France.
+- Modules activables ou désactivables par les administrateurs : Fichiers, Tâches, Agenda et Synco AI.
+- Offres : Gratuit (1 utilisateur, accès à l’application, 1 Go de stockage), Équipe (offre payante, pas encore disponible), Dédié (sur devis).
+
+## Pages
+
+- [Accueil](https://synco.one/): présentation de Synco, chiffrement, tarifs et FAQ
+- [Présentation](https://synco.one/presentation): visite guidée de l’application, étape par étape
+- [Contact](https://synco.one/contact): formulaire de contact (devis, questions sur Synco ou ses offres)
+
+## Application
+
+- [Synco](https://app.synco.one/): l’application web (connexion et création d’organisation)
+
+## Optional
+
+- [Silvercore](https://u.silvercore.fr/q/syncosilvercore): l’éditeur de Synco
+- [Silvertransfert](https://u.silvercore.fr/q/syncosilvertransfert): autre service de Silvercore

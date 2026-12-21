@@ -7,6 +7,54 @@
     <meta name="theme-color" content="#1b1b1f" />
     <title>Synco — La collaboration d’équipe sans compromis sur la sécurité</title>
     <link rel="icon" type="image/webp" href="/brand/favicon.webp" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://synco.one/#organization",
+            "name": "Synco",
+            "url": "https://synco.one/",
+            "logo": "https://synco.one/brand/logo.webp",
+            "email": "contact@synco.one",
+            "parentOrganization": {
+              "@type": "Organization",
+              "name": "Silvercore",
+              "url": "https://silvercore.fr/"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://synco.one/#website",
+            "name": "Synco",
+            "url": "https://synco.one/",
+            "inLanguage": "fr-FR",
+            "publisher": { "@id": "https://synco.one/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://synco.one/#app",
+            "name": "Synco",
+            "url": "https://app.synco.one/",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "inLanguage": "fr-FR",
+            "description": "Application de collaboration d’équipe chiffrée de bout en bout (AES-256-GCM, zero-knowledge) : messagerie, fichiers, tâches, agenda et assistant Synco AI. Hébergement en France par Silvercore ou sur votre propre serveur.",
+            "featureList": ["Chiffrement de bout en bout", "Messagerie", "Fichiers", "Tâches", "Agenda", "Synco AI"],
+            "publisher": { "@id": "https://synco.one/#organization" },
+            "offers": {
+              "@type": "Offer",
+              "name": "Gratuit",
+              "description": "1 utilisateur, accès à l’application, 1 Go de stockage",
+              "price": "0",
+              "priceCurrency": "EUR"
+            }
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

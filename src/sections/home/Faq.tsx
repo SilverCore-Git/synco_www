@@ -1,6 +1,17 @@
 import { useId, useState } from 'react';
 import { faqs } from '../../data/faq';
 
+/** Données structurées Schema.org (FAQPage), générées depuis data/faq.ts. */
+const faqJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+}).replace(/</g, '\\u003c');
+
 export default function Faq() {
   const [openIndex, setOpenIndex] = useState(0);
   const baseId = useId();
@@ -10,6 +21,7 @@ export default function Faq() {
       id="faq"
       className="mx-auto box-border flex max-w-[1440px] scroll-mt-[calc(var(--nav-offset)+16px)] flex-wrap gap-y-8 px-6 pt-12 pb-20 sm:px-16 sm:pt-16 sm:pb-[120px]"
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <div className="max-w-[357px] flex-[1_1_293px]">
         <h2 className="m-0 font-display text-[40px] leading-none sm:text-5xl font-bold tracking-[-0.03em]">Questions</h2>
       </div>
