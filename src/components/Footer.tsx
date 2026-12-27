@@ -21,6 +21,8 @@ export default function Footer() {
                 <a
                   key={label}
                   href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={label}
                   className="flex h-11 w-11 items-center justify-center rounded-[10px] bg-white/10 text-fg transition-colors duration-150 hover:bg-fg hover:text-ink"
                 >

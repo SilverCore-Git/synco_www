@@ -4,8 +4,8 @@
 // « Se connecter » / « Inscription » / « Créer mon organisation » passent par Keycloak :
 // voir src/lib/auth.ts et components/AuthLink.
 export const links = {
-  instagram: '#instagram',
-  github: '#github',
+  instagram: 'https://u.silvercore.fr/q/syncoinstagram',
+  github: 'https://u.silvercore.fr/q/syncogithub',
   /** Documentation technique (bouton « Consulter la documentation » de la section Technologie). */
   documentation: '#documentation',
 };
