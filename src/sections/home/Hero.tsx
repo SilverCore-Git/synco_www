@@ -3,9 +3,9 @@ import { links } from '../../data/site';
 
 // En attendant les logos partenaires (design « Synco — Colonne du hero », piste B).
 const ecosystem = [
-  { caption: 'Hébergé en France par', name: 'Silvercore', href: links.silvercore },
+  { caption: 'La maision maitre', name: 'Silvercore', href: links.silvercore },
   { caption: 'Nous sommes aussi', name: 'Silvertransfert', href: links.silvertransfert },
-  { caption: 'Suivez le projet sur', name: 'GitHub', href: links.github },
+  { caption: 'Suivez les projets sur', name: 'GitHub', href: links.github },
 ];
 
 const figures = [
