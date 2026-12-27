@@ -2,8 +2,8 @@ const partners = ['[Logo partenaire]', '[Logo partenaire]', '[Logo partenaire]']
 
 const figures = [
   { fig: 'Fig. 1', value: 'E2EE', caption: 'Chiffrement de bout en bout' },
-  { fig: 'Fig. 2', value: 'EU', caption: 'Hébergement en France, chez Silvercore' },
-  { fig: 'Fig. 3', value: '...', caption: '...' },
+  { fig: 'Fig. 2', value: 'EU', caption: 'Soumis au RGPD' },
+  { fig: 'Fig. 3', value: 'FR', caption: 'Hébergement en France' },
 ];
 
 export default function Hero() {
