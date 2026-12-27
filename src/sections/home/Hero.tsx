@@ -1,4 +1,12 @@
-const partners = ['[Logo partenaire]', '[Logo partenaire]', '[Logo partenaire]'];
+import { ArrowUpRightIcon } from '../../components/icons';
+import { links } from '../../data/site';
+
+// En attendant les logos partenaires (design « Synco — Colonne du hero », piste B).
+const ecosystem = [
+  { caption: 'Hébergé en France par', name: 'Silvercore', href: links.silvercore },
+  { caption: 'Nous sommes aussi', name: 'Silvertransfert', href: links.silvertransfert },
+  { caption: 'Suivez le projet sur', name: 'GitHub', href: links.github },
+];
 
 const figures = [
   { fig: 'Fig. 1', value: 'E2EE', caption: 'Chiffrement de bout en bout' },
@@ -16,20 +24,30 @@ export default function Hero() {
       // chaque côté vaut 50cqw - 720px (cqw = largeur de la section, sans la barre de défilement).
       className="@container flex min-h-[calc(100svh-75px)] scroll-mt-[calc(var(--nav-offset)+16px)] flex-wrap border-b border-line"
     >
-      {/* Partenaires */}
+      {/* Écosystème Silvercore */}
       <div
-        aria-label="Partenaires"
-        // Sous lg : pleine largeur, sous le titre (jamais en colonne étroite à droite).
-        // Au-delà de 1440 px : 360 px + la marge gauche ; les logos sont centrés sur toute la case.
-        className="order-2 grid min-w-[240px] flex-[1_0_100%] grid-cols-3 lg:flex-[1_0_25%] border-t border-line lg:order-none lg:grid-cols-1 lg:grid-rows-[repeat(3,minmax(0,1fr))] lg:border-t-0 lg:border-r min-[1440px]:grow-0 min-[1440px]:basis-[calc(50cqw-360px)]"
+        role="group"
+        aria-label="Écosystème Silvercore"
+        // Sous lg : pleine largeur, sous le titre (jamais en colonne étroite à droite) ; cases empilées sur mobile.
+        // Au-delà de 1440 px : 360 px + la marge gauche.
+        className="order-2 grid min-w-[240px] flex-[1_0_100%] grid-cols-1 sm:grid-cols-3 lg:flex-[1_0_25%] border-t border-line lg:order-none lg:grid-cols-1 lg:grid-rows-[repeat(3,minmax(0,1fr))] lg:border-t-0 lg:border-r min-[1440px]:grow-0 min-[1440px]:basis-[calc(50cqw-360px)]"
       >
-        {partners.map((p, i) => (
-          <div
-            key={i}
-            className="flex min-h-[96px] items-center justify-center border-line text-xs text-subtle not-last:border-r lg:not-last:border-r-0 lg:not-last:border-b"
+        {ecosystem.map((e) => (
+          <a
+            key={e.name}
+            href={e.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex min-h-[128px] flex-col justify-between gap-5 border-line p-6 not-last:border-b focus-visible:-outline-offset-2 sm:not-last:border-r sm:not-last:border-b-0 lg:not-last:border-r-0 lg:not-last:border-b xl:px-8 xl:py-7"
           >
-            {p}
-          </div>
+            <span className="flex items-start justify-between gap-3 text-sm text-muted">
+              {e.caption}
+              <ArrowUpRightIcon className="h-5 w-5 shrink-0" />
+            </span>
+            <span className="font-display text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] sm:text-[clamp(1.25rem,2.35vw,2.125rem)]">
+              {e.name}
+            </span>
+          </a>
         ))}
       </div>
 
