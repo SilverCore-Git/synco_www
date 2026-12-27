@@ -4,6 +4,8 @@
 // « Se connecter » / « Inscription » / « Créer mon organisation » passent par Keycloak :
 // voir src/lib/auth.ts et components/AuthLink.
 export const links = {
+  silvercore: 'https://u.silvercore.fr/q/syncosilvercore',
+  silvertransfert: 'https://u.silvercore.fr/q/syncosilvertransfert',
   instagram: 'https://u.silvercore.fr/q/syncoinstagram',
   github: 'https://u.silvercore.fr/q/syncogithub',
   /** Documentation technique (bouton « Consulter la documentation » de la section Technologie). */
@@ -58,8 +60,8 @@ export const footer = {
     {
       title: 'Nous sommes',
       items: [
-        { label: 'Silvercore', href: 'https://u.silvercore.fr/q/syncosilvercore' },
-        { label: 'Silvertransfert', href: 'https://u.silvercore.fr/q/syncosilvertransfert' },
+        { label: 'Silvercore', href: links.silvercore },
+        { label: 'Silvertransfert', href: links.silvertransfert },
       ],
     },
     {

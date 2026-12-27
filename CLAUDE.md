@@ -42,7 +42,7 @@ There is no test suite; `bun run build` is the verification step.
 
 ## Conventions
 
-- Bracketed copy such as `[Logo partenaire]`, `[E-mail]` or `[Présentation workspace]` marks placeholders carried over from the design. Keep them visible until real content is provided; don't invent marketing copy or figures.
+- Bracketed copy such as `[E-mail]` or `[Présentation workspace]` marks placeholders carried over from the design. Keep them visible until real content is provided; don't invent marketing copy or figures.
 - Icons are inline SVG components in `components/icons.tsx` (no icon library). The mock-up alone uses a Bootstrap Icons font subset from `public/fonts/`.
 - Brand assets live in `public/brand/` (`logo.webp`, `favicon.webp`, `banner-light.webp`).
 - Deployment needs an SPA fallback (serve `index.html` for every route) so `/presentation` and `/configurateur` load on refresh.
