@@ -37,7 +37,7 @@ export default function Header() {
         className="relative z-10 flex min-h-[74px] w-full items-stretch justify-between bg-bg"
       >
         {/* Entre 1024 et 1280 px, espacements resserrés pour que la nav tienne sur une ligne. */}
-        <div className="flex items-center gap-6 pl-4 sm:pl-8 xl:gap-10">
+        <div className="flex items-center gap-6 pl-6 sm:pl-8 xl:gap-10">
           <Link to="/#accueil" aria-label="Synco — accueil" className="flex items-center py-2 pr-6" onClick={close}>
             <img src="/brand/logo.webp" alt="Synco" className="block h-[30px] w-auto" />
           </Link>
@@ -65,7 +65,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls="menu-mobile"
             onClick={() => setOpen((v) => !v)}
-            className="flex w-[64px] items-center justify-center border-0 bg-transparent text-fg lg:hidden"
+            className="flex w-[70px] items-center sm:w-[64px] justify-center border-0 bg-transparent text-fg lg:hidden"
           >
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
@@ -80,7 +80,7 @@ export default function Header() {
           <div aria-hidden="true" onClick={close} className="fixed inset-0 bg-black/60 lg:hidden" />
           <div
             id="menu-mobile"
-            className="absolute inset-x-0 top-full z-10 flex max-h-[calc(100dvh-75px)] flex-col overflow-y-auto border-b border-line-strong bg-bg px-4 pb-5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.6)] sm:px-8 lg:hidden"
+            className="absolute inset-x-0 top-full z-10 flex max-h-[calc(100dvh-75px)] flex-col overflow-y-auto border-b border-line-strong bg-bg px-6 pb-5 shadow-[0_24px_48px_-12px_rgba(0,0,0,0.6)] sm:px-8 lg:hidden"
           >
             {mainNav.map((item) => (
               <NavItem key={item.to} to={item.to} label={item.label} onClick={close} block />
