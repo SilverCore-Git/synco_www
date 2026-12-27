@@ -5,7 +5,6 @@
 // voir src/lib/auth.ts et components/AuthLink.
 export const links = {
   instagram: '#instagram',
-  discord: '#discord',
   github: '#github',
   /** Documentation technique (bouton « Consulter la documentation » de la section Technologie). */
   documentation: '#documentation',

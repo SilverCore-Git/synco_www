@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
 import { footer, links } from '../data/site';
 import { PRICING_ENABLED } from '../lib/pricing';
-import { DiscordIcon, GithubIcon, InstagramIcon } from './icons';
+import { GithubIcon, InstagramIcon } from './icons';
 
 const socials = [
   { label: 'Instagram', href: links.instagram, Icon: InstagramIcon },
-  { label: 'Discord', href: links.discord, Icon: DiscordIcon },
   { label: 'GitHub', href: links.github, Icon: GithubIcon },
 ];
 
