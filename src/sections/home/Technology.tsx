@@ -86,6 +86,8 @@ export default function Technology() {
               <p className={`${cardTitle} mb-2`}>Pour plus de technique</p>
               <a
                 href={links.documentation}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="box-border inline-flex min-h-11 items-center gap-2 border border-line-strong px-3.5 text-[13px] font-medium"
               >
                 Consulter la documentation

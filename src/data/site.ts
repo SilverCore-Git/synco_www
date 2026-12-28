@@ -9,7 +9,7 @@ export const links = {
   instagram: 'https://u.silvercore.fr/q/syncoinstagram',
   github: 'https://u.silvercore.fr/q/syncogithub',
   /** Documentation technique (bouton « Consulter la documentation » de la section Technologie). */
-  documentation: '#documentation',
+  documentation: 'https://docs.synco.one',
 };
 
 /**
